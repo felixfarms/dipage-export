@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dipage-export"
+version = "0.1.0"
+description = "Plant protection records as JSON for DiPAgE, in the data standard of the Julius Kühn-Institut"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Felix Wierling" }]
+keywords = ["agriculture", "plant protection", "spray records", "DiPAgE", "Pflanzenschutz", "Dokumentation", "JKI"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["tzdata; sys_platform == 'win32'"]
+
+[project.urls]
+Homepage = "https://github.com/felixfarms/dipage-export"
+Issues = "https://github.com/felixfarms/dipage-export/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema[format]>=4.20"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
